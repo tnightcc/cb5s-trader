@@ -18,3 +18,8 @@ Thumbs.db
 
 # ACL 受限文件（由其他进程创建，当前用户无读取权限），暂不纳入备份
 docs/突破爆量事件研究.md
+
+# ML 依赖与临时文件
+ml/libs/
+ml/tmp/
+ml/*.csv
