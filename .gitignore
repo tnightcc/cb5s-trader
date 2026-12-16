@@ -1,0 +1,20 @@
+# ---- 数据缓存（体积大、可由 tools/ 脚本重新抓取）----
+data/
+logs/
+tmp/
+
+# ---- 第三方/环境 ----
+libs/
+.venv/
+.idea/
+__pycache__/
+*.pyc
+*.pkl
+*.db
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+
+# ACL 受限文件（由其他进程创建，当前用户无读取权限），暂不纳入备份
+docs/突破爆量事件研究.md
