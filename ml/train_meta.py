@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Meta-labeling：用 LightGBM 给突破信号打分，过滤后再交易
 
 流程：
@@ -27,12 +27,12 @@ import lightgbm as lgb  # noqa: E402
 
 warnings.filterwarnings("ignore")
 
-EVENTS = os.path.join(ROOT, "ml", "events.csv")
-REPORT = os.path.join(ROOT, "ml", "meta_report.txt")
+EVENTS = os.environ.get("ML_EVENTS", os.path.join(ROOT, "ml", "events.csv"))
+REPORT = os.environ.get("ML_REPORT", os.path.join(ROOT, "ml", "meta_report.txt"))
 
 DROP = {"date", "code", "idx", "t", "sec", "entry", "pnl_pct", "net_pnl",
         "win", "exit_reason", "hold_bars", "max_favorable", "exit_idx",
-        "exit_price"}
+        "exit_price", "strict_pass"}
 Q_GRID = [1.0, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2]
 
 
@@ -226,4 +226,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

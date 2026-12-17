@@ -27,7 +27,7 @@ import settings as S  # noqa: E402
 from ml.build_events import label_event  # noqa: E402
 from src.feed import ticks_to_bars  # noqa: E402
 
-SCORED = os.path.join(ROOT, "ml", "events_scored.csv")
+SCORED = os.environ.get("ML_SCORED", os.path.join(ROOT, "ml", "events_scored.csv"))
 TICKS = os.path.join(ROOT, "data", "tdx")
 
 
@@ -190,4 +190,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

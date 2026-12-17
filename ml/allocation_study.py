@@ -25,7 +25,7 @@ import pandas as pd  # noqa: E402
 
 import settings as S  # noqa: E402
 
-SCORED = os.path.join(ROOT, "ml", "events_scored.csv")
+SCORED = os.environ.get("ML_SCORED", os.path.join(ROOT, "ml", "events_scored.csv"))
 
 
 def simulate(events, max_positions=2, order_amount=20000, init_cash=100000.0,
@@ -146,3 +146,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

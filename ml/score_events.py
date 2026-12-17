@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """给样本外事件打上 walk-forward LightGBM 分数和每折阈值
 
 输出 ml/events_scored.csv：
@@ -22,7 +22,7 @@ import pandas as pd  # noqa: E402
 from ml.portfolio_sim import make_folds  # noqa: E402
 from ml.train_meta import (EVENTS, fit_predict, pick_q, prepare)  # noqa: E402
 
-OUT = os.path.join(ROOT, "ml", "events_scored.csv")
+OUT = os.environ.get("ML_SCORED", os.path.join(ROOT, "ml", "events_scored.csv"))
 
 
 def main():
