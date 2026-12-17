@@ -89,7 +89,7 @@ def main():
     files = sorted(f for f in os.listdir(TICKS) if f.startswith("ticks_"))
     files = files[-n_days:]
     # 这 4 只债的 3 秒逐笔存在两套价格交替的数据异常（如 33 与 176），先剔除
-    BAD = {"118072", "118076", "118060", "123263"}
+    BAD = {"118072", "118076", "118060", "123263", "118044", "123209"}
     codes = [c for c in CODES if c not in BAD]
     rows = []
     prev_close = None
@@ -234,4 +234,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
